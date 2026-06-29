@@ -30,7 +30,11 @@
     padding:9px 12px; border-radius:10px; margin-bottom:12px;}
   .note b{color:var(--coral);}
   /* tabs */
-  nav{display:flex; gap:8px; overflow-x:auto; padding-bottom:12px; scrollbar-width:none;}
+  .navwrap{position:relative;}
+  .navwrap::after{content:""; position:absolute; top:0; right:0; bottom:12px; width:26px; pointer-events:none;
+    background:linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.96));}
+  nav{display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; padding:0 24px 12px 0; scrollbar-width:none;
+    -webkit-overflow-scrolling:touch; -ms-overflow-style:none; scroll-padding-left:2px;}
   nav::-webkit-scrollbar{display:none;}
   .tab{flex:0 0 auto; border:1px solid var(--hair); background:#fff; color:var(--steel);
     font-family:inherit; font-size:13px; font-weight:700; padding:8px 14px; border-radius:999px;
@@ -136,7 +140,8 @@
     opacity:0; pointer-events:none; transition:.25s; z-index:200; box-shadow:0 8px 24px rgba(0,0,0,.18);}
   #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
 
-  @media(max-width:560px){ h1{font-size:19px;} main{padding:16px 14px 80px;} .hwrap{padding:12px 14px 0;} }
+  @media(max-width:560px){ h1{font-size:19px;} main{padding:16px 14px 80px;} .hwrap{padding:10px 14px 0;}
+    .sub{margin-bottom:9px;} .note{margin-bottom:10px;} .dlbanner{margin:10px 0 2px;} }
 </style>
 </head>
 <body>
@@ -151,7 +156,7 @@
       <span class="tx"><b>실습 파일 6개 — 여기서 다운로드</b><span>운용보고서 · 거래처 이메일 · 대출약정 · 펀드재무 · 리서치 · IM</span></span>
       <button type="button" onclick="goDownloads()">다운로드 보기 ↓</button>
     </div>
-    <nav id="tabs"></nav>
+    <div class="navwrap"><nav id="tabs"></nav></div>
   </div>
 </header>
 
