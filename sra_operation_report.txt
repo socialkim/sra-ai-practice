@@ -1,0 +1,37 @@
+NOTE: Fictional sample for training purposes only.
+
+SAMSUNG SRA — OVERSEAS ASSET QUARTERLY OPERATING REPORT
+Fund: SRA Global Real Estate Fund III (feeder)
+Asset: Project Hudson (Prime Office, U.S.)
+Reporting Period: Q2 2026 (Apr 1 – Jun 30, 2026)
+Reporting Currency: USD
+
+1.  Gross Asset Value (GAV): USD 312.0m
+2.  Net Asset Value (NAV): USD 171.4m
+3.  Acquisition Price (2022): USD 305.0m
+4.  Latest Independent Valuation: USD 312.0m (as of 30-Jun-2026)
+5.  Acquisition Cap Rate: 4.55%
+6.  Current Cap Rate (valuation): 5.10%
+7.  Net Operating Income (NOI), Quarter: USD 4.62m
+8.  NOI, Trailing 12M: USD 18.10m
+9.  Budgeted NOI (Quarter): USD 4.50m
+10. Physical Occupancy: 91.5% (prior quarter 90.2%)
+11. Economic Occupancy: 89.8%
+12. WALE (Weighted Avg Lease Expiry): 4.3 years
+13. Senior Loan Outstanding: USD 128.0m
+14. Loan-to-Value (LTV): 58.5%
+15. DSCR: 1.42x
+16. Interest Coverage Ratio (ICR): 2.65x
+17. All-in Interest Rate: SOFR + 2.35%
+18. Next Interest Payment Date: 15-Jul-2026
+19. Loan Maturity: 30-Nov-2028
+20. Quarterly Distribution (to fund): USD 2.10m
+21. Distribution Yield (annualized, on NAV): ~4.9%
+22. Capex (Quarter): USD 0.12m
+23. Rent Arrears: USD 0.05m
+24. Lease Expiries (next 12M): 8.0% of NRA
+25. FX (period-end): USD/KRW 1,372
+
+Commentary: Operating performance modestly ahead of budget on the back of a 5-year
+renewal (12% of NRA). DSCR stable. Watch items: 8% of NRA expiring within 12 months;
+cap-rate expansion vs. acquisition. No covenant breach.
