@@ -73,7 +73,7 @@
   .b-law{background:var(--purple);} .b-arch{background:var(--purple);} .b-kosis{background:var(--purple);}
   .b-basic{background:var(--blue);} .b-proj{background:var(--blue);} .b-dr{background:var(--coral);}
   .b-task{background:var(--blue);} .b-gpt{background:var(--blue);} .b-int{background:var(--magenta);}
-  .b-data{background:#0E9F6E;} .b-doc{background:#E8358C;} .b-meet{background:#6B47DC;}
+  .b-data{background:#0E9F6E;} .b-doc{background:#E8358C;} .b-meet{background:#6B47DC;} .b-aba{background:#0E7490;}
   .scn{font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:10px;}
   .scn .q{color:var(--steel); font-weight:600; font-size:13px;}
   .promptwrap{position:relative; background:#0f1115; border-radius:12px; padding:14px 14px 14px; }
@@ -175,7 +175,7 @@ function L(txt,cls){ return '<div class="lead '+(cls||'')+'">'+txt+'</div>'; }
 function H(txt,cls){ return '<h2 class="sec '+(cls||'')+'"><span class="bar"></span>'+txt+'</h2>'; }
 
 /* badges */
-var B={law:{cls:'b-law',txt:'법령 MCP'},arch:{cls:'b-arch',txt:'건축HUB MCP'},kosis:{cls:'b-kosis',txt:'KOSIS MCP'},
+var B={aba:{cls:'b-aba',txt:'ABA·메타'},law:{cls:'b-law',txt:'법령 MCP'},arch:{cls:'b-arch',txt:'건축HUB MCP'},kosis:{cls:'b-kosis',txt:'KOSIS MCP'},
   basic:{cls:'b-basic',txt:'기본'},proj:{cls:'b-proj',txt:'프로젝트'},dr:{cls:'b-dr',txt:'심층 리서치'},
   task:{cls:'b-task',txt:'예약 작업'},gpt:{cls:'b-gpt',txt:'맞춤형 GPT'},int:{cls:'b-int',txt:'통합 에이전트'},
   data:{cls:'b-data',txt:'데이터 분석'},doc:{cls:'b-doc',txt:'문서 작성'},meet:{cls:'b-meet',txt:'회의록'}};
@@ -191,13 +191,14 @@ function dl(file, type, color, desc){
 var TABS=[
  {id:'prep', label:'① 준비 · 파일받기', color:'var(--coral)'},
  {id:'basic',label:'② ChatGPT·Claude', color:'var(--blue)'},
- {id:'adv',  label:'③ 고급 기능', color:'var(--blue)'},
- {id:'files',label:'④ 파일 실습', color:'#0E9F6E'},
- {id:'law',  label:'⑤ 법령 MCP', color:'var(--purple)'},
- {id:'arch', label:'⑥ 건축HUB MCP', color:'var(--purple)'},
- {id:'kosis',label:'⑦ KOSIS MCP', color:'var(--purple)'},
- {id:'int',  label:'⑧ 통합 에이전트', color:'var(--magenta)'},
- {id:'ref',  label:'⑨ 발문 · 프롬프트 모음', color:'var(--coral)'}
+ {id:'aba',  label:'③ ABA · 메타프롬프팅', color:'#0E7490'},
+ {id:'adv',  label:'④ 고급 기능', color:'var(--blue)'},
+ {id:'files',label:'⑤ 파일 실습', color:'#0E9F6E'},
+ {id:'law',  label:'⑥ 법령 MCP', color:'var(--purple)'},
+ {id:'arch', label:'⑦ 건축HUB MCP', color:'var(--purple)'},
+ {id:'kosis',label:'⑧ KOSIS MCP', color:'var(--purple)'},
+ {id:'int',  label:'⑨ 통합 에이전트', color:'var(--magenta)'},
+ {id:'ref',  label:'⑩ 발문 · 프롬프트 모음', color:'var(--coral)'}
 ];
 
 /* ============================ CONTENT ============================ */
@@ -207,7 +208,7 @@ var S={};
 S.prep =
   '<div id="dlsection" class="dlpanel">'
   + '<div class="ph">📥 실습 파일 다운로드 (6개)</div>'
-  + '<div class="pd">아래 파일을 받아(이 페이지와 같은 폴더에 있습니다) ‘④ 파일 실습’ 탭에서 ChatGPT·Claude에 올려 실습하세요. 각 줄 오른쪽 <b style="color:#0b7a52">초록 ‘다운로드 ↓’</b> 버튼을 누르면 됩니다.</div>'
+  + '<div class="pd">아래 파일을 받아(이 페이지와 같은 폴더에 있습니다) ‘⑤ 파일 실습’ 탭에서 ChatGPT·Claude에 올려 실습하세요. 각 줄 오른쪽 <b style="color:#0b7a52">초록 ‘다운로드 ↓’</b> 버튼을 누르면 됩니다.</div>'
   + '<div class="dlgrid">'
     + dl('sra_operation_report.txt','TXT','#1D6F42','영문 운용보고서 — 핵심지표 자동 추출')
     + dl('sra_counterparty_emails.txt','TXT','#6B47DC','거래처 이메일 모음 — 정보 자동 취합')
@@ -268,7 +269,53 @@ S.basic =
   + pcard(B.basic,'6. 펀드 재무제표 증감 분석 <span class="q">— 펀드파이낸스</span>',
     '아래 펀드 재무제표의 당기/전기를 비교 분석해줘.\n\n[재무 데이터 붙여넣기]\n\n- 자산·부채·자본(NAV)·손익 항목별 증감액·증감률 표\n- 변동이 큰 항목 TOP 5와 원인 가설\n- 평가손익·분배가 NAV에 준 영향\n- 결산 코멘트 초안(3~4줄)',
     '항목별 증감표 + 주요 변동 원인 + 결산 코멘트.',
-    '엑셀 파일은 ‘④ 파일 실습’처럼 통째로 올리면 표·차트까지 만들어 줍니다.');
+    '엑셀 파일은 ‘⑤ 파일 실습’처럼 통째로 올리면 표·차트까지 만들어 줍니다.');
+
+S.aba =
+  L('AI에게 ‘그냥’ 물으면 ‘그냥’ 답합니다. 결과를 바꾸는 두 패턴 — <b>ABA</b>(답하기 전에 AI가 먼저 질문) · <b>메타프롬프팅</b>(프롬프트를 AI가 대신 설계). 아래에서 ‘그냥 프롬프트’와 직접 비교해 보세요.','')
+
+  + H('패턴 1 — ABA (Ask Before Answer)')
+  + '<div class="info"><b>ABA = 답하기 전에 물어보게 하기.</b> AI가 우리 맥락(딜 구조·펀드 전략·내부 양식)을 모른 채 일반론으로 답하는 걸 막습니다. “바로 답하지 말고, 더 정확한 결과를 위해 너가 먼저 나에게 질문해”라고 지시합니다.</div>'
+  + '<div class="gb"><div class="bad"><span class="lab">✕ 그냥 프롬프트</span>“신규 물류센터 투자 투심보고서 써줘.”<br><span style="opacity:.75">→ 우리 자산·임차·금융구조를 모른 채 일반론으로 작성 → 다시 고쳐 써야 함.</span></div>'
+    + '<div class="good"><span class="lab">✓ ABA 적용</span>“…단, <b>작성 전에</b> 더 정확한 보고서를 위해 네가 나에게 물어야 할 핵심 질문 5개를 먼저 해줘. 내 답을 받은 뒤 작성해.”<br><span style="opacity:.75">→ 캡레이트·WALE·LTV·엑시트 등을 먼저 묻고 → ‘우리 딜’ 보고서로.</span></div>'
+    + '<div class="why">→ AI가 빠진 정보를 멋대로 채우지 않고, 우리에게 되물어 ‘우리 상황’에 맞춥니다.</div></div>'
+  + pcard(B.aba,'ABA — 투심·운용·계약 어디에나 <span class="q">— [ ]만 교체해 복사</span>',
+    '너는 [우리 본부/팀]의 [부동산 투자 심사] 담당자야. 나는 [신규 물류센터 투자 검토]를 하려고 해.\n\n바로 답하지 말고, 더 정확하고 우리 상황에 맞는 결과를 위해 네가 먼저 나에게 물어야 할 핵심 질문을 5~7개 해줘.\n- 우선순위 순으로\n- 내가 모를 수 있는 항목은 ‘예시 보기’도 함께\n내 답변을 받은 다음에 [투심보고서 스토리라인]을 작성해줘.',
+    'AI가 핵심 질문을 먼저 제시 → 답하면 ‘우리 맥락’이 반영된 결과.',
+    '[ ] 안만 바꾸면 운용보고서·계약 검토·하우스뷰 등 어디에나 적용됩니다.')
+
+  + H('패턴 2 — 메타프롬프팅 (Meta-Prompting)','b')
+  + '<div class="info"><b>메타프롬프팅 = 프롬프트를 AI에게 대신 시키기.</b> “어떻게 물어야 하는지”까지 AI에게 맡깁니다. (가) 프롬프트를 <b>대신 작성</b>하게 하거나, (나) 내가 쓴 프롬프트를 <b>개선</b>하게 합니다.</div>'
+  + '<div class="gb"><div class="bad"><span class="lab">✕ 그냥 프롬프트</span>“수도권 물류 시장 분석해줘.”<br><span style="opacity:.75">→ 무엇을·어떤 형식으로일지 불명확 → 막연한 답.</span></div>'
+    + '<div class="good"><span class="lab">✓ 메타프롬프팅</span>“나는 <b>수도권 물류 하우스뷰</b>를 만들고 싶어. 네가 <b>프롬프트 엔지니어</b>로서 최고의 결과를 낼 프롬프트를 대신 설계해줘. 입력값은 [빈칸]으로, 빠진 정보는 질문으로 남겨줘.”<br><span style="opacity:.75">→ 잘 짜인 ‘재사용 프롬프트’를 받아 그대로 실행.</span></div>'
+    + '<div class="why">→ ‘좋은 질문을 만드는 일’ 자체를 AI에게 위임 → 매번 더 나은 출발점.</div></div>'
+  + pcard(B.aba,'메타프롬프팅 (가) 프롬프트 대신 작성 <span class="q">— 재사용 템플릿 만들기</span>',
+    '너는 프롬프트 엔지니어야. 나는 [수도권 물류 시장 하우스뷰 작성]을 하려고 해(나는 부동산 자산운용사 [리서치] 담당).\n\n이 작업에 최고의 결과를 낼 프롬프트를 나 대신 설계해줘.\n- 역할·맥락·형식·예시(4요소)를 갖춰서\n- 내가 채울 입력값은 [대괄호]로\n- 품질을 높이려고 내가 먼저 정해야 할 것이 있으면 질문으로 정리\n프롬프트를 먼저 보여주고, 내가 OK 하면 그때 실행해줘.',
+    '바로 재사용 가능한 ‘잘 짜인 프롬프트’ + 확인 질문.',
+    '받은 프롬프트는 딜/펀드 프로젝트에 저장해 팀 표준으로 쓰세요.')
+  + pcard(B.aba,'메타프롬프팅 (나) 내 프롬프트 개선 <span class="q">— 이미 쓴 프롬프트 업그레이드</span>',
+    '아래는 내가 쓴 프롬프트야. 더 좋은 결과를 내도록 개선해줘.\n\n[내 프롬프트 붙여넣기]\n\n- 무엇이 모호한지, 무엇이 빠졌는지 짚고\n- 역할·맥락·형식·예시를 보강한 ‘개선 버전’을 제시\n- 개선 전/후가 결과를 어떻게 바꾸는지 한 줄로 설명',
+    '약점 진단 + 개선된 프롬프트 + 개선 이유.',
+    '“우리 회사 톤·내부 양식에 맞춰 개선”을 덧붙이면 더 좋습니다.')
+
+  + H('패턴 3 — 조합: 메타프롬프팅 + ABA','m')
+  + '<div class="info"><b>가장 강력한 조합.</b> ① AI가 프롬프트 엔지니어로서 최적 프롬프트를 설계 → ② 확정 전에 나에게 필요한 것을 되물어(ABA) → ③ 내 답을 반영한 ‘맞춤 프롬프트’로 실행. ‘좋은 질문 설계 + 내 맥락 반영’을 한 번에.</div>'
+  + '<div class="gb"><div class="bad"><span class="lab">✕ 그냥 프롬프트</span>“이 딜 검토해줘.” (자료만 던짐)</div>'
+    + '<div class="good"><span class="lab">✓ 메타 + ABA</span>“프롬프트 엔지니어로서 이 딜 검토용 최적 프롬프트를 설계하되, <b>확정 전에 나에게 필요한 정보를 먼저 질문</b>하고, 내 답을 반영해 최종 프롬프트로 실행해줘.”</div>'
+    + '<div class="why">→ ‘질문 설계 → 되묻기 → 실행’이 한 흐름 → 우리 딜에 꼭 맞는 결과.</div></div>'
+  + pcard(B.aba,'조합 — 메타프롬프팅 × ABA <span class="q">— 오늘의 하이라이트</span>',
+    '너는 부동산 자산운용 업무를 잘 아는 프롬프트 엔지니어야. 나는 [신규 투자 딜 검토 / 투심보고서 초안]을 하려고 해.\n\n다음 순서로 진행해줘.\n1) 이 작업에 최적인 프롬프트를 설계한다(역할·맥락·형식·예시 포함).\n2) 단, 확정하기 전에 더 정확한 결과를 위해 네가 나에게 물어야 할 핵심 질문을 먼저 한다.\n3) 내 답변을 반영해 ‘최종 프롬프트’를 완성하고, 내가 OK 하면 그 프롬프트로 실제 결과(초안)까지 만들어줘.\n\n(자료가 있으면 함께 참고: [IM·운용보고서·시장자료 붙여넣기 — 민감정보 마스킹])',
+    '프롬프트 설계 → 확인 질문 → 맞춤 프롬프트 → 결과까지 한 흐름.',
+    '긴 자료는 Claude에 올리면 더 정확. 정보장벽(펀드↔리츠) 유의.')
+
+  + H('한눈에 — 네 단계 비교')
+  + '<div class="reflist">'
+    + '<div class="r"><b>① 그냥 프롬프트</b> 빠르지만 일반론 — AI가 우리 맥락을 몰라 다시 고쳐 씀.</div>'
+    + '<div class="r"><b>② ABA</b> AI가 먼저 되물음 → ‘우리 상황’ 반영. 맥락이 중요한 일(투심·계약)에 강함.</div>'
+    + '<div class="r"><b>③ 메타프롬프팅</b> 프롬프트 자체를 AI가 설계/개선 → 재사용 가능한 좋은 출발점.</div>'
+    + '<div class="r"><b>④ 조합(메타+ABA)</b> 질문 설계 + 되묻기 + 실행을 한 번에 → 가장 정밀.</div>'
+    + '</div>';
+
 
 /* ---- ③ 고급 기능 ---- */
 S.adv =
